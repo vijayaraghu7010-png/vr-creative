@@ -1,0 +1,12 @@
+{
+  "name": "moonlit-shelf",
+  "version": "1.0.0",
+  "description": "Multi-page e-library demo with login and home dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.101.1"
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moonlit Shelf | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="visual-panel" aria-label="Night mountain illustration">
+        <div class="sky-glow"></div>
+        <div class="moon"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <div class="shooting shooting-one" aria-hidden="true"></div>
+        <div class="shooting shooting-two" aria-hidden="true"></div>
+        <div class="mountain-range mountain-back" aria-hidden="true"></div>
+        <div class="mountain-range mountain-mid" aria-hidden="true"></div>
+        <div class="mountain-range mountain-front" aria-hidden="true"></div>
+        <div class="foreground-slope" aria-hidden="true"></div>
+        <div class="scene-copy">
+          <p class="eyebrow">Moonlit Shelf Portal</p>
+          <h1>Step into your library beneath a moving night sky.</h1>
+          <p>
+            Explore curated collections, save your favorite books, and continue
+            every reading journey from one place.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <strong>12k+</strong>
+              <span>Digital titles</span>
+            </div>
+            <div>
+              <strong>380+</strong>
+              <span>Audio stories</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Access anywhere</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <div class="form-wrap">
+          <a class="brand" href="/home.html" aria-label="Moonlit Shelf home">
+            <span class="brand-mark">M</span>
+            <span>
+              <strong>Moonlit Shelf</strong>
+              <small>Smart reading for modern libraries</small>
+            </span>
+          </a>
+
+          <div class="form-copy">
+            <p class="eyebrow">Member login</p>
+            <h2>Welcome back</h2>
+            <p>
+              Sign in with your library account to unlock your shelves,
+              recommendations, and saved reading history.
+            </p>
+          </div>
+
+          <div class="demo-note">
+            Demo login:
+            <strong>reader@moonlitshelf.com</strong>
+            /
+            <strong>Read@12345</strong>
+            <br />
+            Supabase mode still works after you add your project keys.
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <label class="field">
+              <span>Email address</span>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="reader@moonlitshelf.com"
+                autocomplete="email"
+                required
+              />
+              <small class="error" id="emailError"></small>
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <div class="password-row">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                  minlength="8"
+                />
+                <button
+                  class="ghost-btn"
+                  id="togglePassword"
+                  type="button"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <small class="error" id="passwordError"></small>
+            </label>
+
+            <div class="form-options">
+              <label class="checkbox">
+                <input id="remember" type="checkbox" name="remember" />
+                <span>Remember me for 30 days</span>
+              </label>
+              <a href="#" class="text-link">Forgot password?</a>
+            </div>
+
+            <button class="primary-btn" id="submitButton" type="submit">
+              Sign in
+            </button>
+
+            <div class="divider">
+              <span>library access</span>
+            </div>
+
+            <div class="auth-actions">
+              <button class="social-btn" type="button">Google</button>
+              <button class="social-btn" type="button">Campus SSO</button>
+            </div>
+
+            <p class="status-message" id="statusMessage" aria-live="polite"></p>
+          </form>
+
+          <div class="meta-strip">
+            <div>
+              <strong>Secure backend login</strong>
+              <span>Connected to a Node API with token-based sessions</span>
+            </div>
+            <div>
+              <strong>Live book catalog</strong>
+              <span>Home page loads real data from local storage files</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="demo-data.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

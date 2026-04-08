@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signing You In</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-panel">
+            <h1>Finishing sign in</h1>
+            <p id="callbackMessage">Please wait while we restore your session.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app-client.js"></script>
+    <script>
+        (async function runCallback() {
+            const message = document.getElementById('callbackMessage');
+            const portal = new URLSearchParams(window.location.search).get('portal') || window.BookBase.getPortal();
+
+            try {
+                const profile = await window.BookBase.handleOAuthCallback();
+                if (portal === 'admin' && profile.role !== 'admin') {
+                    await window.BookBase.logout();
+                    message.textContent = 'This Google account is not an admin account. Redirecting to admin login.';
+                    setTimeout(() => window.BookBase.redirectToPortal('admin'), 1800);
+                    return;
+                }
+
+                message.textContent = 'Login successful. Redirecting to your library.';
+                setTimeout(() => window.BookBase.redirectToHome(), 800);
+            } catch (error) {
+                message.textContent = error.message || 'Sign-in failed. Redirecting back.';
+                setTimeout(() => window.BookBase.redirectToPortal(portal), 1800);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+:root {
+    --bg-color-top: #0a0b12;
+    --bg-color-bottom: #161a30;
+    --glass-bg: rgba(20, 25, 45, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --primary-color: #7ef1ff;
+    --admin-color: #ffb84d;
+    --text-main: #ffffff;
+    --text-muted: #aab2c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(180deg, var(--bg-color-top) 0%, var(--bg-color-bottom) 100%);
+}
+
+/* Starry Sky Animation */
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #ffffff;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 8px #ffffff, 0 0 20px var(--primary-color); }
+}
+
+@keyframes move-stars {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100vw); }
+}
+
+/* Shooting star */
+.shooting-star-anim {
+    position: absolute;
+    width: 150px;
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    z-index: 1;
+    filter: drop-shadow(0 0 5px white);
+}
+
+@keyframes shoot {
+    0% {
+        transform: rotate(-35deg) translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(-35deg) translateX(-150vw);
+        opacity: 0;
+    }
+}
+
+/* Moon */
+.moon {
+    position: absolute;
+    top: 12%;
+    right: 18%;
+    width: 120px;
+    height: 120px;
+    background: #e6e8e6;
+    border-radius: 50%;
+    box-shadow: 
+        0 0 60px 15px rgba(255, 255, 255, 0.4), 
+        inset -15px -15px 30px rgba(0,0,0,0.2);
+    animation: pulse-moon 10s infinite alternate;
+}
+
+.moon::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    box-shadow: 
+        35px 15px 0 -8px rgba(0,0,0,0.1), 
+        15px 45px 0 -4px rgba(0,0,0,0.12),
+        -5px 35px 0 -10px rgba(0,0,0,0.08);
+}
+
+@keyframes pulse-moon {
+    0% { box-shadow: 0 0 50px 10px rgba(255, 255, 255, 0.3), inset -15px -15px 30px rgba(0,0,0,0.2); }
+    100% { box-shadow: 0 0 70px 20px rgba(255, 255, 255, 0.5), inset -15px -15px 30px rgba(0,0,0,0.2); }
+}
+
+/* Landscape Overlay */
+.landscape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15%;
+    background: #05070a;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 14%;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.mountain1 {
+    left: -10%;
+    border-width: 0 400px 300px 400px;
+    border-color: transparent transparent #070912 transparent;
+    z-index: 1;
+}
+
+.mountain2 {
+    right: -15%;
+    border-width: 0 450px 250px 450px;
+    border-color: transparent transparent #090c17 transparent;
+    z-index: 0;
+}
+
+/* Trees */
+.tree {
+    position: absolute;
+    bottom: 14%;
+    transform-origin: bottom center;
+    animation: sway 6s ease-in-out infinite alternate;
+    z-index: 3;
+}
+
+.tree1 {
+    left: 8%;
+    width: 130px;
+    height: 280px;
+    animation-duration: 5.5s;
+}
+
+.tree2 {
+    left: 22%;
+    width: 200px;
+    height: 400px;
+    z-index: 2;
+    animation-duration: 7s;
+}
+
+.tree3 {
+    right: 8%;
+    width: 160px;
+    height: 320px;
+    animation-duration: 6s;
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-2.5deg); }
+    100% { transform: rotate(2.5deg); }
+}
+
+/* Boy with telescope */
+.boy {
+    position: absolute;
+    bottom: 14.5%;
+    left: 45%;
+    width: 90px;
+    height: 90px;
+    z-index: 4;
+}
+
+/* Falling/Blowing Leaves */
+.leaf {
+    position: absolute;
+    width: 8px;
+    height: 5px;
+    background: #05070a;
+    border-radius: 90% 0 90% 0;
+    opacity: 0.9;
+    z-index: 4;
+}
+
+@keyframes blow {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(450px, 150px) rotate(720deg); opacity: 0; }
+}
+
+/* Login Panel */
+.login-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    perspective: 1200px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3.5rem 3rem;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    text-align: center;
+    width: 380px;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotateX(2deg); }
+    50% { transform: translateY(-12px) rotateX(-1deg); }
+    100% { transform: translateY(0px) rotateX(2deg); }
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+.glass-panel h1 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+}
+
+.glass-panel p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 1.1rem;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-20deg);
+    transition: 0.6s;
+    z-index: 1;
+}
+
+.btn:hover::after {
+    left: 150%;
+}
+
+.btn .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* User Button */
+.user-btn {
+    background: rgba(126, 241, 255, 0.08);
+    color: var(--primary-color);
+    border: 1px solid rgba(126, 241, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(126, 241, 255, 0.05);
+}
+
+.user-btn:hover {
+    background: rgba(126, 241, 255, 0.15);
+    border: 1px solid rgba(126, 241, 255, 0.6);
+    box-shadow: 0 8px 25px rgba(126, 241, 255, 0.2), 0 0 15px rgba(126,241,255,0.3) inset;
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+/* Admin Button */
+.admin-btn {
+    background: rgba(255, 184, 77, 0.08);
+    color: var(--admin-color);
+    border: 1px solid rgba(255, 184, 77, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 184, 77, 0.05);
+}
+
+.admin-btn:hover {
+    background: rgba(255, 184, 77, 0.15);
+    border: 1px solid rgba(255, 184, 77, 0.6);
+    box-shadow: 0 8px 25px rgba(255, 184, 77, 0.2), 0 0 15px rgba(255, 184, 77, 0.3) inset;
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+.footer-links {
+    margin-top: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 8px rgba(126, 241, 255, 0.4);
+}

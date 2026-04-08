@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookBase dashboard">
+    <meta name="theme-color" content="#101219">
+    <title>BookBase Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+    <div class="dashboard-bg">
+        <div class="blob shape1"></div>
+        <div class="blob shape2"></div>
+        <div class="blob shape3"></div>
+    </div>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Appearance Settings</h3>
+                <button class="close-btn" id="closeSettings">x</button>
+            </div>
+            <div class="modal-content">
+                <p>Select your interface theme:</p>
+                <div class="theme-options">
+                    <button class="theme-btn light active" id="themeLight">Light Mode</button>
+                    <button class="theme-btn dark" id="themeDark">Dark Mode</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal stats-modal">
+            <div class="modal-header">
+                <h3>Reader Profile</h3>
+                <button class="close-btn" id="closeProfile">x</button>
+            </div>
+            <div class="modal-content profile-content">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">BB</div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Reader</h2>
+                        <span class="user-tier" id="profileTier">Standard User</span>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box"><span class="stat-val" id="statBooks">0</span><span class="stat-label">Books</span></div>
+                    <div class="stat-box"><span class="stat-val" id="statProgress">0%</span><span class="stat-label">Avg Progress</span></div>
+                    <div class="stat-box"><span class="stat-val" id="statDownloads">0</span><span class="stat-label">Downloads</span></div>
+                    <div class="stat-box"><span class="stat-val" id="statCategories">0</span><span class="stat-label">Categories</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bookModal">
+        <div class="modal book-editor-modal">
+            <div class="modal-header">
+                <h3 id="bookModalTitle">Add Book</h3>
+                <button class="close-btn" id="closeBookModal">x</button>
+            </div>
+            <div class="modal-content">
+                <form id="bookForm" class="book-editor-form">
+                    <div class="form-grid">
+                        <label><span>Title</span><input type="text" id="bookTitleInput" required></label>
+                        <label><span>Author</span><input type="text" id="bookAuthorInput" required></label>
+                    </div>
+                    <label><span>Description</span><textarea id="bookDescriptionInput" rows="4" required></textarea></label>
+                    <label><span>Categories</span><input type="text" id="bookCategoriesInput" placeholder="Business, Science, Fantasy"></label>
+                    <div class="form-grid">
+                        <label><span>Cover Image</span><input type="file" id="bookCoverInput" accept="image/*"></label>
+                        <label><span>Book File (optional)</span><input type="file" id="bookFileInput" accept=".pdf,.epub,.txt,.doc,.docx"></label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="theme-btn light" id="cancelBookBtn">Cancel</button>
+                        <button type="submit" class="theme-btn dark" id="saveBookBtn">Save Book</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--blue)"><path d="M4 19h16v2H4zM20 3H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 9l-4-3 1.5-1.5L11 9l5-5 1.5 1.5L11 12z"/></svg>
+            <h2>BookBase</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active" data-target="view-discover">Discover</a>
+            <a href="#" data-target="view-category">Category</a>
+            <a href="#" data-target="view-library">My Library</a>
+            <a href="#" data-target="view-download">Download</a>
+            <a href="#" data-target="view-favourite">Featured</a>
+        </nav>
+        <div class="nav-footer">
+            <a href="#" id="settingsBtn">Settings</a>
+            <a href="#" id="supportBtn">Support</a>
+            <a href="#" class="logout" id="logoutBtn">Logout</a>
+        </div>
+    </aside>
+
+    <div class="content-wrapper">
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">Menu</button>
+                    <div class="search-bar">
+                        <span class="search-icon">Search</span>
+                        <input type="text" id="searchInput" placeholder="Search your favourite books">
+                    </div>
+                </div>
+                <div class="profile-area">
+                    <span class="notification-icon" id="libraryStatus">Ready</span>
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar">BB</div>
+                        <span class="name" id="headerName">Reader</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-discover" class="view active">
+                <section class="recommended">
+                    <div class="section-top">
+                        <h3>Recommended</h3>
+                        <span class="see-all" id="discoverCount">0 books</span>
+                    </div>
+                    <div class="books-horizontal" id="recommendedBooks"></div>
+                </section>
+
+                <section class="categories">
+                    <div class="section-top"><h3>Categories</h3></div>
+                    <div class="tags" id="categoryTags"></div>
+                    <div class="books-horizontal" id="discoverBooks"></div>
+                </section>
+            </div>
+
+            <div id="view-category" class="view">
+                <div class="section-top"><h3>Browse by Category</h3></div>
+                <div class="category-grid" id="categoryGrid"></div>
+                <div class="section-top" style="margin-top: 3rem;"><h3>Category Spotlight</h3></div>
+                <div class="books-horizontal" id="categoryBooks"></div>
+            </div>
+
+            <div id="view-library" class="view">
+                <div class="section-top"><h3>Continue Reading</h3></div>
+                <div class="reading-list" id="currentReadingList"></div>
+                <div class="section-top" style="margin-top: 3rem;"><h3>Recently Added</h3></div>
+                <div class="books-horizontal" id="savedBooks"></div>
+            </div>
+
+            <div id="view-download" class="view">
+                <div class="section-top">
+                    <h3>Available Downloads</h3>
+                    <span class="storage-info" id="downloadCount">0 files</span>
+                </div>
+                <div class="download-list" id="downloadList"></div>
+            </div>
+
+            <div id="view-favourite" class="view">
+                <div class="section-top"><h3>Featured Books</h3></div>
+                <div class="books-grid" id="featuredBooks"></div>
+            </div>
+        </main>
+    </div>
+
+    <button class="admin-fab" id="adminFab" style="display: none;">Add Book</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app-client.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

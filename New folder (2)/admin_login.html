@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure admin sign in for BookBase.">
+    <meta name="theme-color" content="#030816">
+    <title>Admin Portal</title>
+    <link rel="stylesheet" href="admin_login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sky" id="sky">
+        <div class="moon"></div>
+    </div>
+    <div class="clouds" id="clouds"></div>
+
+    <div class="login-container">
+        <div class="glass-panel">
+            <h2>Admin Sign In</h2>
+            <p class="portal-note">Invite-only access for librarians and content managers.</p>
+
+            <form id="adminForm">
+                <div class="input-group">
+                    <input type="email" id="adminEmail" placeholder="Admin email" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="adminPass" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
+            </form>
+
+            <button type="button" class="submit-btn secondary-btn" id="googleBtn">Continue with Google</button>
+            <p class="message" id="message"></p>
+
+            <div class="auth-links">
+                <span class="admin-tip">Admin accounts are promoted securely in Supabase.</span>
+                <a href="login.html" class="back-link">Back to Gateway</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app-client.js"></script>
+    <script src="admin_login.js"></script>
+</body>
+</html>

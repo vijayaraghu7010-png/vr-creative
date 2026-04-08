@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moonlit Shelf | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-icon">M</span>
+          <div>
+            <strong>Moonlit Shelf</strong>
+            <span>e-Library</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="/home.html">Discover</a>
+          <a class="nav-item" href="#">Category</a>
+          <a class="nav-item" href="#">My Library</a>
+          <a class="nav-item" href="#">Downloads</a>
+          <a class="nav-item" href="#">Audio Books</a>
+          <a class="nav-item" href="#">Favorites</a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a class="nav-item" href="#">Settings</a>
+          <a class="nav-item" href="#">Support</a>
+          <button class="logout-btn" id="logoutButton" type="button">
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="topbar">
+          <label class="searchbar">
+            <span class="search-icon">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search your favourite books"
+            />
+          </label>
+
+          <div class="topbar-actions">
+            <button class="icon-btn" type="button" aria-label="Notifications">
+              <span class="dot"></span>
+              ⌁
+            </button>
+            <div class="user-chip">
+              <div class="user-avatar" id="userAvatar">R</div>
+              <div>
+                <strong id="userName">Reader</strong>
+                <span id="userRole">Library Member</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="hero-label">Today’s reading flow</p>
+            <h1>Pick a title and watch your shelf come alive.</h1>
+            <p>
+              Tap or hover any book card to tilt, glow, and expand the featured
+              reading panel on the right.
+            </p>
+          </div>
+          <div class="hero-pills">
+            <span>Interactive Cards</span>
+            <span>Live Book API</span>
+            <span>Personal Login</span>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="content-main">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">Suggested for you</p>
+                  <h2>Recommended</h2>
+                </div>
+                <button class="link-btn" type="button">See all</button>
+              </div>
+              <div class="book-row" id="recommendedShelf"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">Browse by mood</p>
+                  <h2>Categories</h2>
+                </div>
+                <button class="filter-btn" type="button">Sort</button>
+              </div>
+              <div class="category-row" id="categoryRow"></div>
+              <div class="book-grid" id="trendingShelf"></div>
+            </section>
+          </div>
+
+          <aside class="feature-panel">
+            <div class="feature-cover" id="featureCover"></div>
+            <div class="feature-meta">
+              <p class="feature-tag" id="featureGenre">Featured</p>
+              <h3 id="featureTitle">Select a book</h3>
+              <p class="feature-author" id="featureAuthor">Author</p>
+            </div>
+
+            <div class="feature-rating">
+              <span id="featureStars">★★★★★</span>
+              <strong id="featureScore">0.0</strong>
+            </div>
+
+            <div class="feature-stats">
+              <div>
+                <strong id="featurePages">0</strong>
+                <span>Pages</span>
+              </div>
+              <div>
+                <strong id="featureReaders">0</strong>
+                <span>Readers</span>
+              </div>
+              <div>
+                <strong id="featureReviews">0</strong>
+                <span>Reviews</span>
+              </div>
+            </div>
+
+            <p class="feature-description" id="featureDescription">
+              Choose any book card to preview details here.
+            </p>
+
+            <div class="feature-actions">
+              <button class="primary-action" type="button">Read now</button>
+              <button class="secondary-action" type="button">Preview</button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="demo-data.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>
